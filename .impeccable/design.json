@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: CT Brave",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Laranja Sinalizador",
+        "canonical": "#ff6b10",
+        "tonalRamp": ["#1a0a02", "#3a1504", "#602207", "#8c330c", "#c04a0f", "#ff6b10", "#ff9140", "#ffc08a"]
+      },
+      "accent-2": {
+        "role": "primary-hover",
+        "displayName": "Laranja Sinalizador — Hover",
+        "canonical": "#ffab40",
+        "tonalRamp": ["#271a06", "#4d330b", "#7a4f11", "#aa6f18", "#d98f22", "#ffab40", "#ffc373", "#ffe0b0"]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Preto Garagem",
+        "canonical": "#0b0b0d",
+        "tonalRamp": ["#000000", "#0b0b0d", "#18181b", "#222226", "#3a3a40", "#56565e", "#7d7d86", "#aaaaad"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Grafite Superfície",
+        "canonical": "#18181b",
+        "tonalRamp": ["#0b0b0d", "#18181b", "#222226", "#2f2f35", "#45454c", "#616168", "#88888e", "#b4b4b8"]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Grafite Cartão",
+        "canonical": "#222226",
+        "tonalRamp": ["#0b0b0d", "#18181b", "#222226", "#35353b", "#4c4c53", "#6a6a71", "#92929a", "#bfbfc3"]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Branco Quebrado",
+        "canonical": "#f4f3ef",
+        "tonalRamp": ["#1c1c1a", "#38372f", "#58564a", "#7c7a6c", "#a3a192", "#c9c7ba", "#e6e4dc", "#f4f3ef"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Cinza Neutro",
+        "canonical": "#aaa9a6",
+        "tonalRamp": ["#1e1e1c", "#3a3a37", "#595955", "#797975", "#9b9a96", "#aaa9a6", "#c3c2bf", "#e0dfdc"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Título do hero. Única vez que o texto domina a tela." },
+      "headline": { "displayName": "Headline", "purpose": "h2 de cada seção, sempre caixa alta e curto." },
+      "title": { "displayName": "Title", "purpose": "h3 dentro de cards (passo, horário) — único heading em caixa normal." },
+      "body": { "displayName": "Body", "purpose": "Parágrafo de lead e de corpo de seção." },
+      "label": { "displayName": "Label", "purpose": "Eyebrow, stat-label, chip de benefício, tag de placeholder." }
+    },
+    "shadows": [
+      { "name": "media-float", "value": "0 30px 60px rgba(0,0,0,.55), 0 0 0 1px var(--line)", "purpose": "Frame de vídeo do hero flutuando sobre o fundo gradiente." },
+      { "name": "accent-float", "value": "0 20px 40px rgba(0,0,0,.5)", "purpose": "Imagem do mascote sorrindo na seção 'Primeira vez no box'." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "ease (transform .15s, background .15s, border-color .15s)", "purpose": "Transição padrão de botão: hover eleva 1px, active encolhe a 97%." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "620px" },
+      { "name": "md", "value": "640px" },
+      { "name": "lg", "value": "760px" },
+      { "name": "xl", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA de conversão (agendar aula, consultar benefício/horário). Único botão com fundo sólido.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Agendar minha aula experimental</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.6rem; border-radius: 4px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .98rem; text-decoration: none; background: #ff6b10; color: #0b0b0d; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease; white-space: nowrap; } .ds-btn-primary:hover { background: #ffab40; transform: translateY(-1px); } .ds-btn-primary:active { transform: scale(.97); } .ds-btn-primary:focus-visible { outline: 2px solid #ffab40; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "CTA secundário (conhecer o box, traçar rota). Nunca disputa atenção com o primário.",
+      "html": "<a href=\"#\" class=\"ds-btn-ghost\">Conhecer o box</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.6rem; border-radius: 4px; font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: .98rem; text-decoration: none; background: transparent; color: #f4f3ef; border: 2px solid rgba(244,243,239,.1); cursor: pointer; transition: transform .15s ease, border-color .15s ease; } .ds-btn-ghost:hover { border-color: #ff6b10; transform: translateY(-1px); } .ds-btn-ghost:focus-visible { outline: 2px solid #ffab40; outline-offset: 2px; }"
+    },
+    {
+      "name": "Benefit Chip",
+      "kind": "chip",
+      "refersTo": "chip-benefit",
+      "description": "Nomeia um benefício corporativo aceito (TotalPass, Gympass, Wellhub) lado a lado com outros.",
+      "html": "<span class=\"ds-chip\">TotalPass</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid rgba(244,243,239,.1); padding: .5rem 1rem; border-radius: 999px; font-family: Inter, system-ui, sans-serif; font-size: .85rem; font-weight: 700; color: #f4f3ef; background: #18181b; }"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Card plano sem sombra usado em passo, benefício e horário.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-num\">01</div><h3 class=\"ds-card-title\">Chame a equipe</h3><p class=\"ds-card-body\">Manda mensagem no WhatsApp e conta que quer marcar sua primeira aula.</p></div>",
+      "css": ".ds-card { background: #222226; border: 1px solid rgba(244,243,239,.1); border-radius: 6px; padding: 1.6rem 1.4rem; } .ds-card-num { font-family: Anton, Inter, sans-serif; font-weight: 400; font-size: 2.4rem; color: #ff6b10; line-height: 1; margin-bottom: .4rem; } .ds-card-title { font-family: Inter, system-ui, sans-serif; font-size: 1.1rem; font-weight: 600; margin: .2rem 0 .5rem; color: #f4f3ef; } .ds-card-body { color: #aaa9a6; margin: 0; font-size: .92rem; font-family: Inter, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Pending Note",
+      "kind": "custom",
+      "refersTo": "note-box",
+      "description": "Marca com transparência um dado de negócio ainda não confirmado pela equipe (endereço, condição de benefício etc). Nunca preenchido com invenção.",
+      "html": "<div class=\"ds-note\"><strong>A confirmar com a equipe:</strong> detalhes ainda não enviados pelo CT BRAVE aparecem aqui assim que forem confirmados.</div>",
+      "css": ".ds-note { margin-top: 1.6rem; padding: 1.1rem 1.3rem; border-left: 3px solid #ff6b10; background: rgba(255,107,16,.07); border-radius: 0 6px 6px 0; color: #aaa9a6; font-size: .92rem; font-family: Inter, system-ui, sans-serif; } .ds-note strong { color: #f4f3ef; }"
+    },
+    {
+      "name": "Illustrated Placeholder",
+      "kind": "custom",
+      "refersTo": "community-placeholder",
+      "description": "Substitui, de forma declarada, uma foto real de comunidade/evento ainda não enviada. Gradiente de marca + ícone SVG + tag 'Imagem ilustrativa'.",
+      "html": "<div class=\"ds-placeholder\"><span class=\"ds-placeholder-tag\">Imagem ilustrativa</span><p class=\"ds-placeholder-text\">Foto ainda não enviada pelo CT BRAVE.</p></div>",
+      "css": ".ds-placeholder { width: 100%; aspect-ratio: 16/8; border-radius: 6px; border: 1px solid rgba(244,243,239,.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; text-align: center; padding: 1.2rem; background: radial-gradient(circle at 20% 15%, rgba(255,171,64,.3), transparent 45%), radial-gradient(circle at 85% 80%, rgba(255,107,16,.28), transparent 50%), linear-gradient(160deg, #241607, #15110c 70%); } .ds-placeholder-tag { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #ffab40; font-weight: 700; font-family: Inter, system-ui, sans-serif; } .ds-placeholder-text { margin: 0; font-size: .85rem; max-width: 30ch; color: #aaa9a6; font-family: Inter, system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Touro na Garagem",
+    "overview": "CT BRAVE é construído como uma garagem de treino, não uma vitrine fitness polida: fundo quase preto, superfícies planas em grafite, tipografia condensada em caixa alta gritando como placar de ginásio, e um único laranja de sinalização que aparece só onde existe uma decisão a tomar. Não é um sistema decorado — é um sistema que deixa o conteúdo real (rack, anilhas, vídeo do mascote treinando) fazer o trabalho visual, e usa a estrutura só para dar ritmo e deixar aquele conteúdo respirar. A superfície é honesta sobre o que ainda não tem: onde falta informação confirmada pela equipe (endereço, horários, condições de benefício), o design não finge — usa caixas com borda tracejada ou nota lateral com borda viva em laranja, nunca texto solto se passando por dado real. O mesmo raciocínio vale pros espaços de 'comunidade' sem fotos reais ainda: ilustração de marca com tag explícita 'Imagem ilustrativa', nunca uma foto tentando parecer real.",
+    "keyCharacteristics": [
+      "Fundo quase-preto (#0b0b0d) com superfícies em dois tons de grafite, sem camadas de branco",
+      "Laranja de sinalização usado com raridade deliberada: CTA, números de destaque, bordas de atenção",
+      "Tipografia display condensada e em caixa alta (Anton/Oswald) só em headings; corpo de texto em Inter",
+      "Cantos retos a quase-retos (4–6px), nunca pill exceto em chips e botão mobile fixo",
+      "Cards planos sem sombra; a única sombra real do sistema carrega mídia flutuante, nunca um cartão de texto",
+      "Placeholder é honesto: toda lacuna de dado real é marcada como tal, nunca preenchida com invenção"
+    ],
+    "rules": [
+      { "name": "The Signal Rarity Rule", "body": "O laranja de sinalização nunca ocupa uma área contínua maior que um botão ou um número de estatística. Se o olho encontra laranja em mais de ~10% de uma tela, é motivo pra revisar, não pra celebrar 'mais marca'.", "section": "colors" },
+      { "name": "The One Display Rule", "body": "Anton aparece só em h1, h2, h3, no logotipo e no número de estatística — nunca em corpo de texto, nunca em botão.", "section": "typography" },
+      { "name": "The Flat Card Rule", "body": "Nenhum card de conteúdo (passo, benefício, horário, chip) leva sombra. Profundidade é reservada pra mídia real (foto, vídeo), nunca pra um invólucro de informação.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do manter o laranja de sinalização restrito a CTA, números de destaque e bordas de atenção — nunca como cor de fundo de bloco.",
+      "Do usar Anton/Oswald só em heading, logotipo e número de estatística; todo o resto do texto fica em Inter.",
+      "Do marcar com clareza (borda tracejada, nota lateral em laranja, tag 'Imagem ilustrativa') qualquer dado de negócio ou foto que ainda não foi confirmado/enviado pelo CT BRAVE.",
+      "Do manter cards de conteúdo totalmente planos (sem sombra); reservar sombra pra mídia real que precisa parecer um objeto flutuando sobre o fundo.",
+      "Do manter o contorno de foco visível (:focus-visible) em todo elemento interativo."
+    ],
+    "donts": [
+      "Don't introduzir uma segunda cor de acento (azul, roxo, verde) — o sistema depende de ter só um acento pra ele significar 'ação'.",
+      "Don't usar radius pill fora de chip de benefício e do botão fixo mobile; botão de conteúdo é sempre reto.",
+      "Don't preencher uma lacuna de dado real com informação inventada — a página já tem um padrão visual pra 'isso ainda não foi confirmado'.",
+      "Don't trocar o placeholder ilustrado por uma foto fotorrealista de pessoa fictícia posando como aluno do box."
+    ]
+  }
+}

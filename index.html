@@ -1,5 +1,10 @@
-<title>CT Brave</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<title>CT Brave</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -323,14 +328,18 @@ footer a.ig{color:var(--accent-2);text-decoration:none;font-weight:700}
 @media (min-width:860px){ .sticky-cta{display:none} }
 body{padding-bottom:0}
 @media (max-width:859px){ body{padding-bottom:72px} }
+.sticky-cta{transition:transform .25s ease}
+.sticky-cta.is-hidden{transform:translateY(100%)}
 </style>
+</head>
+<body>
 
 <header class="site">
   <div class="wrap">
     <div class="logo"><span class="ct">CT</span><span class="brave">Brave</span></div>
     <div class="nav-cta">
       <a href="#comunidade" class="btn btn-ghost btn-sm" data-scroll>Conhecer o box</a>
-      <a href="#" class="btn btn-primary btn-sm" data-cta="agendar">Agendar aula</a>
+      <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-cta="agendar">Agendar aula</a>
     </div>
   </div>
 </header>
@@ -342,7 +351,7 @@ body{padding-bottom:0}
       <h1>Todo treino começa com <span class="accent">um primeiro passo.</span></h1>
       <p class="lead">Quer experimentar CrossFit? Venha conhecer o CT BRAVE, treinar com a nossa turma e descobrir como é a sua primeira aula. Sem experiência nenhuma, sem cobrança por não saber o movimento.</p>
       <div class="hero-ctas">
-        <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+        <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
         <a href="#comunidade" class="btn btn-ghost" data-scroll>Conhecer o box</a>
       </div>
       <small id="channel-note" hidden style="color:var(--muted);font-size:.8rem">Por enquanto o agendamento abre o Instagram do CT BRAVE. Assim que o WhatsApp entrar no ar, o botão passa a abrir a conversa direto.</small>
@@ -507,7 +516,7 @@ body{padding-bottom:0}
       </div>
       <p>O CT BRAVE aceita TotalPass, Gympass e Wellhub. As condições de acesso e os planos vigentes variam por plataforma, então confirme direto com a equipe antes de ir treinar pela primeira vez com o seu benefício.</p>
       <div>
-        <a href="#" class="btn btn-primary" data-cta="beneficio">Consultar meu benefício</a>
+        <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary" data-cta="beneficio">Consultar meu benefício</a>
       </div>
     </div>
   </div>
@@ -524,14 +533,14 @@ body{padding-bottom:0}
         <h3><span class="dot"></span>Grade de horários</h3>
         <p>A grade completa de aulas do CT BRAVE é atualizada direto com a equipe. Assim que o box liberar a grade fechada, ela aparece aqui, igual ao destaque "Horário" do Instagram.</p>
         <div>
-          <a href="#" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
+          <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
         </div>
       </div>
       <div class="info-card">
         <h3><span class="dot"></span>Endereço</h3>
         <div class="addr-pending">Endereço a confirmar com o CT BRAVE. Assim que chegar, o botão de rota abaixo passa a abrir o mapa direto.</div>
         <div>
-          <a href="#" class="btn btn-ghost btn-sm" data-cta="rota">Traçar rota</a>
+          <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="rota">Traçar rota</a>
         </div>
       </div>
     </div>
@@ -543,7 +552,7 @@ body{padding-bottom:0}
     <span class="eyebrow">Valentia · Coragem · Bravura</span>
     <h2>Bora treinar no CT BRAVE?</h2>
     <p>Sua primeira aula é o primeiro passo. A turma e a equipe já estão esperando.</p>
-    <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+    <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
   </div>
 </section>
 
@@ -555,13 +564,13 @@ body{padding-bottom:0}
     </div>
     <div class="f-right">
       <a class="ig" href="https://instagram.com/ctbrave26" target="_blank" rel="noopener">@ctbrave26</a>
-      <a href="#" data-cta="agendar">Falar no WhatsApp</a>
+      <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" data-cta="agendar">Falar no WhatsApp</a>
     </div>
   </div>
 </footer>
 
 <div class="sticky-cta">
-  <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+  <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
 </div>
 
 <script>
@@ -630,5 +639,21 @@ body{padding-bottom:0}
       }
     });
   });
+
+  // O CTA fixo do mobile só aparece depois que a linha de estatísticas do
+  // hero sai da tela, pra nunca cobrir conteúdo no primeiro carregamento.
+  var heroStats = document.querySelector(".hero-stats");
+  var stickyCta = document.querySelector(".sticky-cta");
+  if(heroStats && stickyCta && "IntersectionObserver" in window){
+    stickyCta.classList.add("is-hidden");
+    var stickyObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        stickyCta.classList.toggle("is-hidden", entry.isIntersecting);
+      });
+    });
+    stickyObserver.observe(heroStats);
+  }
 })();
 </script>
+</body>
+</html>

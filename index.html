@@ -283,8 +283,9 @@ section.alt{background:var(--surface)}
 .schedule-table th:first-child{position:sticky;left:0;background:var(--surface-2);border-right:1px solid var(--line)}
 .schedule-highlight{color:var(--accent-2);font-weight:700}
 .schedule-note{display:block;color:var(--muted);font-size:.8rem}
-.schedule-hint{display:none;color:var(--muted);font-size:.75rem}
-@media (max-width:760px){.schedule-hint{display:block}}
+.schedule-hint-row{display:none;flex-direction:column;gap:.3rem}
+@media (max-width:760px){.schedule-hint-row{display:flex}}
+.schedule-hint{display:block;color:var(--muted);font-size:.75rem}
 
 /* cta final */
 .final-cta{
@@ -326,7 +327,7 @@ body{padding-bottom:0}
   <div class="wrap">
     <div class="logo"><span class="ct">CT</span><span class="brave">Brave</span></div>
     <div class="nav-cta">
-      <a href="#comunidade" class="btn btn-ghost btn-sm" data-scroll>Conhecer o box</a>
+      <a href="#espaco" class="btn btn-ghost btn-sm" data-scroll>Conhecer o box</a>
       <a href="https://wa.me/5598985267366" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-cta="agendar">Agendar aula</a>
     </div>
   </div>
@@ -340,7 +341,7 @@ body{padding-bottom:0}
       <p class="lead">Quer experimentar CrossFit? Venha conhecer o CT BRAVE, treinar com a nossa turma e descobrir como é a sua primeira aula. Sem experiência nenhuma, sem cobrança por não saber o movimento.</p>
       <div class="hero-ctas">
         <a href="https://wa.me/5598985267366" target="_blank" rel="noopener" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
-        <a href="#comunidade" class="btn btn-ghost" data-scroll>Conhecer o box</a>
+        <a href="#espaco" class="btn btn-ghost" data-scroll>Conhecer o box</a>
       </div>
       <small id="channel-note" hidden style="color:var(--muted);font-size:.8rem">Por enquanto o agendamento abre o Instagram do CT BRAVE. Assim que o WhatsApp entrar no ar, o botão passa a abrir a conversa direto.</small>
       <div class="hero-stats">
@@ -411,7 +412,7 @@ body{padding-bottom:0}
     <div class="section-head">
       <span class="eyebrow">A comunidade Brave</span>
       <h2>Aqui, a gente treina junto.</h2>
-      <p>CrossFit no CT BRAVE não é treino sozinho. É turma gritando WOD junto, evento temático no box e treino coletivo na praia.</p>
+      <p>CrossFit no CT BRAVE não é treino sozinho. É turma gritando WOD junto, o Treinão Meia Maluca e treino coletivo na praia.</p>
     </div>
 
     <div class="training-types">
@@ -490,6 +491,10 @@ body{padding-bottom:0}
     </div>
     <div class="schedule-block">
       <h3><span class="dot"></span>Grade de horários</h3>
+      <div class="schedule-hint-row">
+        <small class="schedule-hint">Arraste a tabela para o lado para ver a semana completa.</small>
+        <small class="schedule-hint">Sábado: <span class="schedule-highlight">Super WOD</span></small>
+      </div>
       <div class="schedule-wrap">
         <table class="schedule-table">
             <thead>
@@ -571,7 +576,6 @@ body{padding-bottom:0}
         </table>
       </div>
       <small class="schedule-note">Domingo: sem aulas na grade.</small>
-      <small class="schedule-hint">Arraste a tabela para o lado para ver a semana completa.</small>
     </div>
     <div class="info-grid">
       <div class="info-card">

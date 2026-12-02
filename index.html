@@ -133,6 +133,11 @@ header.site .wrap{
   padding-block:2.6rem 2.2rem;
 }
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;order:1}
+.hero-topline{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%}
+.hero-mascot-peek{
+  display:block;width:72px;height:auto;border-radius:16px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5);flex-shrink:0;
+}
 .hero-media{order:2; display:flex; justify-content:center}
 .hero h1{
   font-size:clamp(2.1rem,7vw,3.4rem);
@@ -169,6 +174,7 @@ header.site .wrap{
   .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-block:4.5rem}
   .hero-copy{order:1}
   .hero-media{order:2}
+  .hero-mascot-peek{display:none}
 }
 
 /* section shell */
@@ -336,7 +342,10 @@ body{padding-bottom:0}
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Valentia · Coragem · Bravura</span>
+      <div class="hero-topline">
+        <span class="eyebrow">Valentia · Coragem · Bravura</span>
+        <img class="hero-mascot-peek" src="assets/mascot-smile.webp" alt="Mascote do CT BRAVE sorrindo, apoiado no rack do box" loading="lazy" width="72" height="90">
+      </div>
       <h1>Todo treino começa com <span class="accent">um primeiro passo.</span></h1>
       <p class="lead">Quer experimentar CrossFit? Venha conhecer o CT BRAVE, treinar com a nossa turma e descobrir como é a sua primeira aula. Sem experiência nenhuma, sem cobrança por não saber o movimento.</p>
       <div class="hero-ctas">
@@ -580,6 +589,7 @@ body{padding-bottom:0}
     <div class="info-grid">
       <div class="info-card">
         <h3><span class="dot"></span>Consultar horários</h3>
+        <p>+55 98 98526-7366</p>
         <div>
           <a href="https://wa.me/5598985267366" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
         </div>

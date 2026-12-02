@@ -714,17 +714,38 @@ body{padding-bottom:0}
   });
 
   // O CTA fixo do mobile só aparece depois que a linha de estatísticas do
-  // hero sai da tela, pra nunca cobrir conteúdo no primeiro carregamento.
+  // hero sai da tela, pra nunca cobrir conteúdo no primeiro carregamento,
+  // e volta a se esconder perto do CTA final/rodapé, pra não cobrir o
+  // título final nem colar no botão duplicado do rodapé.
   var heroStats = document.querySelector(".hero-stats");
   var stickyCta = document.querySelector(".sticky-cta");
+  var finalCtaSection = document.querySelector(".final-cta");
+  var footerEl = document.querySelector("footer");
   if(heroStats && stickyCta && "IntersectionObserver" in window){
     stickyCta.classList.add("is-hidden");
-    var stickyObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        stickyCta.classList.toggle("is-hidden", entry.isIntersecting);
-      });
+    var heroVisible = false;
+    var finalVisible = false;
+    var footerVisible = false;
+    var updateStickyCta = function(){
+      stickyCta.classList.toggle("is-hidden", heroVisible || finalVisible || footerVisible);
+    };
+    var heroObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){ heroVisible = entry.isIntersecting; });
+      updateStickyCta();
     });
-    stickyObserver.observe(heroStats);
+    heroObserver.observe(heroStats);
+
+    if(finalCtaSection || footerEl){
+      var endObserver = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.target === finalCtaSection) finalVisible = entry.isIntersecting;
+          if(entry.target === footerEl) footerVisible = entry.isIntersecting;
+        });
+        updateStickyCta();
+      });
+      if(finalCtaSection) endObserver.observe(finalCtaSection);
+      if(footerEl) endObserver.observe(footerEl);
+    }
   }
 })();
 </script>

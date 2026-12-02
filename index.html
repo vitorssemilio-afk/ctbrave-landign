@@ -259,15 +259,23 @@ section.alt{background:var(--surface)}
 .benefit-card p{color:var(--muted);margin:0;max-width:60ch}
 
 /* horários */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.info-grid{display:grid;grid-template-columns:2.6fr 1fr;gap:1.1rem}
 @media (max-width:760px){.info-grid{grid-template-columns:1fr}}
 .info-card{
   background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1.7rem;
-  display:flex;flex-direction:column;gap:.9rem;
+  display:flex;flex-direction:column;gap:.9rem;min-width:0;
 }
 .info-card h3{font-size:1.05rem;text-transform:none;margin:0;display:flex;align-items:center;gap:.5rem}
 .info-card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
 .info-card p{color:var(--muted);margin:0;font-size:.92rem}
+.schedule-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+.schedule-table{width:100%;border-collapse:collapse;font-size:.78rem}
+.schedule-table th,.schedule-table td{padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.schedule-table thead th{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.schedule-table tbody th{color:var(--fg);font-weight:700}
+.schedule-table tbody td{color:var(--muted)}
+.schedule-highlight{color:var(--accent-2);font-weight:700}
+.schedule-note{display:block;color:var(--muted);font-size:.8rem}
 
 /* cta final */
 .final-cta{
@@ -474,7 +482,87 @@ body{padding-bottom:0}
     <div class="info-grid">
       <div class="info-card">
         <h3><span class="dot"></span>Grade de horários</h3>
-        <p>A grade completa de aulas do CT BRAVE é atualizada direto com a equipe. Assim que o box liberar a grade fechada, ela aparece aqui, igual ao destaque "Horário" do Instagram.</p>
+        <div class="schedule-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th scope="col">Horário</th>
+                <th scope="col">Seg</th>
+                <th scope="col">Ter</th>
+                <th scope="col">Qua</th>
+                <th scope="col">Qui</th>
+                <th scope="col">Sex</th>
+                <th scope="col">Sáb</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">06:00</th>
+                <td>LPO</td>
+                <td>Endurance</td>
+                <td>Performance</td>
+                <td>Maromba</td>
+                <td>CrossFit</td>
+                <td>sem aula</td>
+              </tr>
+              <tr>
+                <th scope="row">07:00</th>
+                <td>CrossFit</td>
+                <td>Maromba</td>
+                <td>LPO</td>
+                <td>Endurance</td>
+                <td>Performance</td>
+                <td>sem aula</td>
+              </tr>
+              <tr>
+                <th scope="row">08:00</th>
+                <td>CrossFit</td>
+                <td>LPO</td>
+                <td>Endurance</td>
+                <td>Performance</td>
+                <td>Maromba</td>
+                <td>sem aula</td>
+              </tr>
+              <tr>
+                <th scope="row">16:30</th>
+                <td>Performance</td>
+                <td>CrossFit</td>
+                <td>LPO</td>
+                <td>Endurance</td>
+                <td>CrossFit</td>
+                <td><span class="schedule-highlight">Super WOD (16 horas)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">18:05</th>
+                <td>CrossFit</td>
+                <td>LPO</td>
+                <td>Performance</td>
+                <td>Endurance</td>
+                <td>Maromba</td>
+                <td>sem aula</td>
+              </tr>
+              <tr>
+                <th scope="row">19:05</th>
+                <td>Performance</td>
+                <td>Endurance</td>
+                <td>CrossFit</td>
+                <td>Maromba</td>
+                <td>CrossFit</td>
+                <td>sem aula</td>
+              </tr>
+              <tr>
+                <th scope="row">20:05</th>
+                <td>CrossFit</td>
+                <td>Maromba</td>
+                <td>Endurance</td>
+                <td>Performance</td>
+                <td>CrossFit</td>
+                <td>sem aula</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <small class="schedule-note">Domingo: sem aulas na grade.</small>
         <div>
           <a href="https://wa.me/5598985267366" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
         </div>

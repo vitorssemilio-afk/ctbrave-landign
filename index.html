@@ -259,7 +259,13 @@ section.alt{background:var(--surface)}
 .benefit-card p{color:var(--muted);margin:0;max-width:60ch}
 
 /* horários */
-.info-grid{display:grid;grid-template-columns:2.6fr 1fr;gap:1.1rem}
+.schedule-block{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1.7rem;
+  display:flex;flex-direction:column;gap:.9rem;min-width:0;margin-bottom:1.1rem;
+}
+.schedule-block h3{font-size:1.05rem;text-transform:none;margin:0;display:flex;align-items:center;gap:.5rem}
+.schedule-block h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 @media (max-width:760px){.info-grid{grid-template-columns:1fr}}
 .info-card{
   background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1.7rem;
@@ -269,13 +275,16 @@ section.alt{background:var(--surface)}
 .info-card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
 .info-card p{color:var(--muted);margin:0;font-size:.92rem}
 .schedule-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
-.schedule-table{width:100%;border-collapse:collapse;font-size:.78rem}
-.schedule-table th,.schedule-table td{padding:.55rem .65rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-.schedule-table thead th{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.schedule-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.schedule-table th,.schedule-table td{padding:.6rem .75rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.schedule-table thead th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .schedule-table tbody th{color:var(--fg);font-weight:700}
 .schedule-table tbody td{color:var(--muted)}
+.schedule-table th:first-child{position:sticky;left:0;background:var(--surface-2);border-right:1px solid var(--line)}
 .schedule-highlight{color:var(--accent-2);font-weight:700}
 .schedule-note{display:block;color:var(--muted);font-size:.8rem}
+.schedule-hint{display:none;color:var(--muted);font-size:.75rem}
+@media (max-width:760px){.schedule-hint{display:block}}
 
 /* cta final */
 .final-cta{
@@ -479,11 +488,10 @@ body{padding-bottom:0}
       <span class="eyebrow">Horários e localização</span>
       <h2>Bora combinar o seu horário.</h2>
     </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3><span class="dot"></span>Grade de horários</h3>
-        <div class="schedule-wrap">
-          <table class="schedule-table">
+    <div class="schedule-block">
+      <h3><span class="dot"></span>Grade de horários</h3>
+      <div class="schedule-wrap">
+        <table class="schedule-table">
             <thead>
               <tr>
                 <th scope="col">Horário</th>
@@ -560,9 +568,14 @@ body{padding-bottom:0}
                 <td>sem aula</td>
               </tr>
             </tbody>
-          </table>
-        </div>
-        <small class="schedule-note">Domingo: sem aulas na grade.</small>
+        </table>
+      </div>
+      <small class="schedule-note">Domingo: sem aulas na grade.</small>
+      <small class="schedule-hint">Arraste a tabela para o lado para ver a semana completa.</small>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><span class="dot"></span>Consultar horários</h3>
         <div>
           <a href="https://wa.me/5598985267366" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
         </div>

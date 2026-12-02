@@ -541,8 +541,8 @@ body{padding-bottom:0}
       <div class="info-card">
         <h3><span class="dot"></span>Endereço</h3>
         <div class="addr-pending">Endereço a confirmar com o CT BRAVE. Assim que chegar, o botão de rota abaixo passa a abrir o mapa direto.</div>
-        <div>
-          <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="rota">Traçar rota</a>
+        <div id="rota-wrap" hidden>
+          <a href="#" class="btn btn-ghost btn-sm" data-cta="rota" hidden>Traçar rota</a>
         </div>
       </div>
     </div>
@@ -609,6 +609,7 @@ body{padding-bottom:0}
   // nomeia o canal em si (o link do rodapé) troca pra "Instagram".
   document.querySelectorAll("[data-cta]").forEach(function(el){
     var kind = el.getAttribute("data-cta");
+    if(kind === "rota") return;
     var msg = MSG[kind] || MSG.agendar;
     el.href = waLink(msg);
     el.target = "_blank";
@@ -638,19 +639,18 @@ body{padding-bottom:0}
     }
   }
 
-  var rotaBtns = document.querySelectorAll('[data-cta="rota"]');
-  rotaBtns.forEach(function(el){
-    if(CONFIG.mapsUrl){
+  // O botão de rota só existe quando há um mapa real pra abrir; sem
+  // CONFIG.mapsUrl ele fica oculto, em vez de apontar pra qualquer canal.
+  if(CONFIG.mapsUrl){
+    var rotaWrap = document.getElementById("rota-wrap");
+    if(rotaWrap) rotaWrap.hidden = false;
+    document.querySelectorAll('[data-cta="rota"]').forEach(function(el){
+      el.hidden = false;
       el.href = CONFIG.mapsUrl;
       el.target = "_blank";
       el.rel = "noopener";
-    } else {
-      el.href = CONFIG.instagramUrl;
-      el.target = "_blank";
-      el.rel = "noopener";
-      el.textContent = "Pedir endereço no Instagram";
-    }
-  });
+    });
+  }
 
   document.querySelectorAll("[data-scroll]").forEach(function(el){
     el.addEventListener("click", function(e){

@@ -487,8 +487,8 @@ body{padding-bottom:0}
       <div class="info-card">
         <h3><span class="dot"></span>Endereço</h3>
         <div class="addr-pending">Rua Cem, 09 - Lot. Sitio Saramanta - Cohatrac, São José de Ribamar - MA, 65110-000</div>
-        <div id="rota-wrap" hidden>
-          <a href="#" class="btn btn-ghost btn-sm" data-cta="rota" hidden>Traçar rota</a>
+        <div id="rota-wrap">
+          <a href="https://maps.app.goo.gl/2nWqkN4T7LnbWPND9" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="rota">Traçar rota</a>
         </div>
       </div>
     </div>
@@ -529,7 +529,7 @@ body{padding-bottom:0}
   var CONFIG = {
     whatsappNumber: "5598985267366",
     instagramUrl: "https://instagram.com/ctbrave26",
-    mapsUrl: "", // ex: "https://maps.google.com/?q=..."
+    mapsUrl: "https://maps.app.goo.gl/2nWqkN4T7LnbWPND9",
   };
 
   var MSG = {
@@ -587,15 +587,19 @@ body{padding-bottom:0}
 
   // O botão de rota só existe quando há um mapa real pra abrir; sem
   // CONFIG.mapsUrl ele fica oculto, em vez de apontar pra qualquer canal.
+  var rotaWrap = document.getElementById("rota-wrap");
+  var rotaBtns = document.querySelectorAll('[data-cta="rota"]');
   if(CONFIG.mapsUrl){
-    var rotaWrap = document.getElementById("rota-wrap");
     if(rotaWrap) rotaWrap.hidden = false;
-    document.querySelectorAll('[data-cta="rota"]').forEach(function(el){
+    rotaBtns.forEach(function(el){
       el.hidden = false;
       el.href = CONFIG.mapsUrl;
       el.target = "_blank";
       el.rel = "noopener";
     });
+  } else {
+    if(rotaWrap) rotaWrap.hidden = true;
+    rotaBtns.forEach(function(el){ el.hidden = true; });
   }
 
   document.querySelectorAll("[data-scroll]").forEach(function(el){

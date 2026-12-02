@@ -483,7 +483,7 @@ body{padding-bottom:0}
       <div class="step">
         <div class="num">01</div>
         <h3>Chame a equipe</h3>
-        <p>Manda mensagem no WhatsApp do CT BRAVE e conta que quer marcar sua primeira aula.</p>
+        <p>Manda uma mensagem pra equipe do CT BRAVE (pelo <span id="step1-channel">WhatsApp</span>) e conta que quer marcar sua primeira aula.</p>
       </div>
       <div class="step">
         <div class="num">02</div>
@@ -518,6 +518,7 @@ body{padding-bottom:0}
       <div>
         <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-primary" data-cta="beneficio">Consultar meu benefício</a>
       </div>
+      <small id="channel-note-beneficio" hidden style="color:var(--muted);font-size:.8rem"></small>
     </div>
   </div>
 </section>
@@ -535,6 +536,7 @@ body{padding-bottom:0}
         <div>
           <a href="https://instagram.com/ctbrave26" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
         </div>
+        <small id="channel-note-horarios" hidden style="color:var(--muted);font-size:.8rem"></small>
       </div>
       <div class="info-card">
         <h3><span class="dot"></span>Endereço</h3>
@@ -590,12 +592,17 @@ body{padding-bottom:0}
     horarios: "Olá! Vi a página do CT BRAVE e queria saber os horários das aulas. Podem me enviar a grade?",
   };
 
+  var channelName = CONFIG.whatsappNumber ? "WhatsApp" : "Instagram";
+
   function waLink(msg){
     if(CONFIG.whatsappNumber){
       return "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
     }
     return CONFIG.instagramUrl;
   }
+
+  var step1Channel = document.getElementById("step1-channel");
+  if(step1Channel) step1Channel.textContent = channelName;
 
   // Enquanto o WhatsApp não chega, a ação de cada botão continua clara
   // (agendar, consultar horário, consultar benefício). Só o rótulo que
@@ -611,9 +618,24 @@ body{padding-bottom:0}
     }
   });
 
+  // Enquanto o contato é provisoriamente pelo Instagram, a mensagem
+  // pré-pronta de cada CTA fica visível pra copiar e colar por lá.
   if(!CONFIG.whatsappNumber){
     var note = document.getElementById("channel-note");
-    if(note) note.hidden = false;
+    if(note){
+      note.hidden = false;
+      note.textContent = "Por enquanto o agendamento abre o Instagram do CT BRAVE. Mensagem sugerida pra copiar e colar por lá: \"" + MSG.agendar + "\"";
+    }
+    var noteBeneficio = document.getElementById("channel-note-beneficio");
+    if(noteBeneficio){
+      noteBeneficio.hidden = false;
+      noteBeneficio.textContent = "Por enquanto essa consulta abre o Instagram do CT BRAVE. Mensagem sugerida pra copiar e colar por lá: \"" + MSG.beneficio + "\"";
+    }
+    var noteHorarios = document.getElementById("channel-note-horarios");
+    if(noteHorarios){
+      noteHorarios.hidden = false;
+      noteHorarios.textContent = "Por enquanto essa consulta abre o Instagram do CT BRAVE. Mensagem sugerida pra copiar e colar por lá: \"" + MSG.horarios + "\"";
+    }
   }
 
   var rotaBtns = document.querySelectorAll('[data-cta="rota"]');

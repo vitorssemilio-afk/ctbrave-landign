@@ -216,41 +216,16 @@ section.alt{background:var(--surface)}
 }
 
 /* comunidade */
-.community-feature{
-  border-radius:6px;overflow:hidden;background:var(--surface-2);
-  aspect-ratio:16/8;position:relative;margin-bottom:1rem;
-  border:1px solid var(--line);
+.training-types{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:1.8rem;display:flex;flex-direction:column;gap:1rem;
 }
-.community-feature img{width:100%;height:100%;object-fit:cover}
-.ph{
-  width:100%;height:100%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:.6rem;text-align:center;padding:1.2rem;
-  color:var(--muted);
+.training-types h3{font-size:1.05rem;margin:0}
+.training-list{display:flex;flex-wrap:wrap;gap:.6rem}
+.training-chip{
+  border:1px solid var(--line);padding:.5rem 1rem;border-radius:var(--radius-sm);
+  font-size:.85rem;font-weight:700;color:var(--fg);background:var(--surface);
 }
-.ph svg{width:56px;height:56px}
-.ph .ph-tag{
-  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--accent-2);font-weight:700;
-}
-.ph p{margin:0;font-size:.85rem;max-width:30ch}
-.scene-turma{background:
-  radial-gradient(circle at 20% 15%, rgba(255,171,64,.3), transparent 45%),
-  radial-gradient(circle at 85% 80%, rgba(255,107,16,.28), transparent 50%),
-  linear-gradient(160deg, #241607, #15110c 70%);}
-.scene-praia{background:
-  radial-gradient(circle at 50% 18%, rgba(255,171,64,.32), transparent 40%),
-  linear-gradient(180deg, #241607 0%, #16100a 70%);}
-.scene-treinao{background:
-  radial-gradient(circle at 25% 75%, rgba(255,107,16,.3), transparent 45%),
-  radial-gradient(circle at 75% 25%, rgba(255,171,64,.28), transparent 45%),
-  linear-gradient(160deg, #1d1410, #120d0a 70%);}
-.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.community-grid .community-feature{aspect-ratio:4/5;margin-bottom:0}
-@media (max-width:620px){.community-grid{grid-template-columns:1fr}}
-.caption-row{display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
-.caption-row span:first-child{font-weight:700}
-.caption-row span:last-child{color:var(--muted);font-size:.85rem}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
@@ -376,7 +351,7 @@ body{padding-bottom:0}
     <div class="section-head">
       <span class="eyebrow">Ritmo de treino</span>
       <h2>Aqui o treino não para.</h2>
-      <p>Box jump, levantamento terra, kettlebell. É o nosso jeito Brave de treinar, do aquecimento ao último WOD.</p>
+      <p>Box jump, levantamento terra, kettlebell. É o nosso jeito Brave de treinar, do aquecimento ao último WOD (treino do dia).</p>
     </div>
     <div class="energy-wrap">
       <div class="energy-still">
@@ -426,44 +401,15 @@ body{padding-bottom:0}
       <p>CrossFit no CT BRAVE não é treino sozinho. É turma gritando WOD (treino do dia) junto, evento temático no box e treino coletivo na praia. Os registros abaixo são de treinos e eventos anteriores da nossa galera.</p>
     </div>
 
-    <div class="community-feature">
-      <div class="ph scene-turma">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="22" r="7" fill="#ffab40"/><path d="M4 48c0-8 5-13 12-13s12 5 12 13" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="18" r="8" fill="#ff6b10"/><path d="M18 50c0-10 6-16 14-16s14 6 14 16" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="49" cy="22" r="7" fill="#ffab40"/><path d="M37 48c0-8 5-13 12-13s12 5 12 13" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-        <span class="ph-tag">Imagem ilustrativa</span>
-        <p>Foto ampla da turma dentro do box. Envie uma imagem autorizada pelo CT BRAVE pra substituir este espaço.</p>
-      </div>
-    </div>
-    <div class="caption-row">
-      <span>A turma do CT BRAVE</span>
-      <span>Treino em grupo no box</span>
-    </div>
-
-    <div class="community-grid" style="margin-top:2rem">
-      <div>
-        <div class="community-feature">
-          <div class="ph scene-praia">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="20" r="10" fill="#ffab40"/><path d="M4 40c6-4 10-4 16 0s10 4 16 0 10-4 16 0" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 50c6-4 10-4 16 0s10 4 16 0 10-4 16 0" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
-            <span class="ph-tag">Imagem ilustrativa</span>
-            <p>Registro do treino na praia. Substitua por uma foto autorizada do evento.</p>
-          </div>
-        </div>
-        <div class="caption-row">
-          <span>Treino na praia</span>
-          <span>Fora do box, mesma energia</span>
-        </div>
-      </div>
-      <div>
-        <div class="community-feature">
-          <div class="ph scene-treinao">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" fill="#ffab40"/><circle cx="46" cy="16" r="4" fill="#ff6b10"/><circle cx="50" cy="40" r="3" fill="#ffab40"/><circle cx="12" cy="42" r="3" fill="#ff6b10"/><circle cx="40" cy="30" r="9" fill="none" stroke="#ffab40" stroke-width="3"/><path d="M28 48c0-6 4-10 10-10s10 4 10 10" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-            <span class="ph-tag">Imagem ilustrativa</span>
-            <p>Registro do Treinão Meia Maluca. Substitua por uma foto autorizada do evento.</p>
-          </div>
-        </div>
-        <div class="caption-row">
-          <span>Treinão Meia Maluca</span>
-          <span>Evento especial da turma</span>
-        </div>
+    <div class="training-types">
+      <h3>Modalidades no box</h3>
+      <div class="training-list">
+        <span class="training-chip">CrossFit</span>
+        <span class="training-chip">LPO (levantamento de peso olímpico)</span>
+        <span class="training-chip">Endurance</span>
+        <span class="training-chip">Performance</span>
+        <span class="training-chip">Maromba</span>
+        <span class="training-chip">Super WOD aos sábados</span>
       </div>
     </div>
   </div>

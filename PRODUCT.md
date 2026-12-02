@@ -39,7 +39,7 @@ Dois pilares que um concorrente genérico não copia com a mesma credibilidade:
 
 - Página estática de uma página só (`index.html` + `assets/`), sem backend. Hospedada/servida como Artifact.
 - Botões de contato apontam pra `wa.me/5598985267366` (`CONFIG.whatsappNumber` no script do próprio `index.html`); se esse valor ficar vazio de novo, os CTAs caem no Instagram automaticamente e a página avisa isso ao visitante.
-- Em aberto, não confirmado pela equipe ainda: descrição de uma frase por tipo de treino (CrossFit, LPO, Endurance, Performance, Maromba, Super WOD), política de recepção/acompanhamento de iniciante, o que levar na primeira aula.
+- Em aberto, não confirmado pela equipe ainda: confirmação com o dono do box das frases de descrição de cada tipo de treino (CrossFit, LPO, Endurance, Performance, Maromba, Super WOD), política de recepção/acompanhamento de iniciante, o que levar na primeira aula.
 - Essas lacunas não devem ser inventadas: a página já trata isso com placeholders/CTAs provisórios em vez de dados fictícios.
 
 ## Brand Commitments
@@ -56,10 +56,11 @@ Dois pilares que um concorrente genérico não copia com a mesma credibilidade:
 - Renders de marca do mascote e dois vídeos curtos de ação em `assets/mascot-*.webp` e `assets/video-*.mp4`.
 - Sem fotos autorizadas por enquanto (confirmado): nenhuma foto real da turma treinando, do treino na praia ou dos treinos temáticos foi fornecida. A seção "A comunidade Brave" (`#comunidade`) segue só com texto e a lista dos tipos de treino, sem foto nem ilustração de pessoa nenhuma, enquanto isso não muda — isso não deve virar foto realista de gente fictícia fingindo ser aluno.
 - Sem testemunho, caso de sucesso, número de resultado ou depoimento real fornecido; nenhum deve ser inventado.
+- Descrição de uma frase por tipo de treino já redigida e publicada na seção `#comunidade` do `index.html`, a partir de definições gerais de Endurance, Performance e Maromba e do significado padrão de CrossFit e LPO — ainda não confirmada pelo dono do box; precisa de validação na apresentação do protótipo.
 
 ## Product Principles
 
 1. Todo CTA leva a uma conversa real (WhatsApp primeiro, Instagram como provisório) — nunca a um beco sem saída ou a um canal que finge ser outro.
-2. Fato de negócio não confirmado (hoje: descrição de uma frase por tipo de treino, política de recepção de iniciante, o que levar na primeira aula) fica como placeholder transparente, nunca como dado inventado apresentado como real.
+2. Fato de negócio não confirmado (hoje: confirmação das frases de descrição de cada tipo de treino com o dono do box, política de recepção de iniciante, o que levar na primeira aula) fica como placeholder transparente, nunca como dado inventado apresentado como real.
 3. O design acolhe quem nunca treinou sem parecer amador pra quem já treina — precisão visual, não intimidação nem informalidade excessiva.
 4. Prova social é evidência real (foto do espaço, registro de evento) — nunca decoração fabricada; onde falta prova real, o placeholder diz isso com clareza.

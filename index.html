@@ -1,0 +1,634 @@
+<title>CT Brave</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: hero touro + texto lado a lado no desktop, empilhado no mobile; seções em faixas pretas e grafite com cards de bordas retas e detalhe laranja. */
+:root{
+  --bg:#0b0b0d;
+  --surface:#18181b;
+  --surface-2:#222226;
+  --fg:#f4f3ef;
+  --muted:#aaa9a6;
+  --accent:#ff6b10;
+  --accent-2:#ffab40;
+  --line:rgba(244,243,239,.1);
+  --radius-sm:4px;
+  --radius-md:6px;
+  --radius-pill:999px;
+  --font-display:'Anton','Oswald',Inter,system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  color-scheme: dark;
+  font-family: var(--font-body);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){ color-scheme: dark; }
+}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  margin:0;
+  font-family:var(--font-body);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.logo,.stat-num{
+  font-family:var(--font-display);
+  font-weight:400;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding-left:max(20px, env(safe-area-inset-left,0px));
+  padding-right:max(20px, env(safe-area-inset-right,0px));
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent-2);
+  font-weight:600;
+}
+.eyebrow::before{
+  content:"";
+  width:18px;height:2px;background:var(--accent);display:inline-block;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.95rem 1.6rem;
+  border-radius:var(--radius-sm);
+  font-weight:700;
+  font-size:.98rem;
+  text-decoration:none;
+  border:2px solid transparent;
+  cursor:pointer;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.btn-primary{background:var(--accent);color:#0b0b0d;}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-sm{padding:.65rem 1.1rem;font-size:.85rem}
+a:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* header */
+header.site{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
+  background:rgba(11,11,13,.86);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  z-index:31;background:#0b0b0d;
+}
+header.site .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-block:.85rem;
+  gap:.6rem;
+}
+.logo{font-size:clamp(1.05rem,4.5vw,1.3rem);letter-spacing:.02em;display:flex;gap:.25em;flex-shrink:0}
+.logo .ct{color:var(--accent)}
+.logo .brave{color:var(--fg)}
+.nav-cta{display:flex;gap:.6rem;min-width:0}
+.nav-cta .btn-ghost{display:none}
+@media (min-width:640px){ .nav-cta .btn-ghost{display:inline-flex} }
+.nav-cta .btn-sm{padding:.6rem .9rem;font-size:.82rem}
+
+/* hero */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse 120% 70% at 85% 10%, rgba(255,107,16,.16), transparent 60%),
+    linear-gradient(180deg,#0e0e10,#0b0b0d 70%);
+}
+.hero .wrap{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2.4rem;
+  padding-block:2.6rem 2.2rem;
+}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;order:1}
+.hero-media{order:2; display:flex; justify-content:center}
+.hero h1{
+  font-size:clamp(2.1rem,7vw,3.4rem);
+  line-height:1.03;
+  margin:0;
+}
+.hero h1 .accent{color:var(--accent)}
+.hero p.lead{
+  color:var(--muted);
+  font-size:1.08rem;
+  max-width:46ch;
+  margin:0;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.3rem}
+.media-frame{
+  width:100%;max-width:380px;border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.55), 0 0 0 1px var(--line);
+}
+.media-frame video{
+  width:100%;display:block;aspect-ratio:640/1120;object-fit:cover;background:var(--surface-2);
+}
+.hero-stats{
+  display:flex;gap:1.6rem;flex-wrap:wrap;
+  margin-top:.6rem;
+  padding-top:1rem;
+  border-top:1px solid var(--line);
+  width:100%;
+}
+.stat{display:flex;flex-direction:column;gap:.1rem}
+.stat-num{font-size:1.5rem;color:var(--accent)}
+.stat-label{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;padding-block:4.5rem}
+  .hero-copy{order:1}
+  .hero-media{order:2}
+}
+
+/* section shell */
+section{padding-block:3.6rem}
+section.alt{background:var(--surface)}
+.section-head{max-width:62ch;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.6rem,4.5vw,2.3rem);margin:.5rem 0 0}
+.section-head p{color:var(--muted);margin:.7rem 0 0;max-width:56ch}
+.section-head-flex{display:flex;gap:2rem;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:2.2rem}
+.section-head-flex .section-head{margin-bottom:0}
+.mascot-accent{width:170px;border-radius:10px;flex-shrink:0;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+@media (max-width:620px){.mascot-accent{width:120px}}
+
+/* energia / vídeos do mascote */
+.energy-wrap{
+  display:grid;grid-template-columns:1fr 1.3fr 1fr;
+  grid-template-areas:"s1 v s2";
+  gap:1rem;align-items:center;
+}
+.energy-video{grid-area:v;border-radius:10px;overflow:hidden;aspect-ratio:640/1120;background:var(--surface-2)}
+.energy-video video{width:100%;height:100%;object-fit:cover;display:block}
+.energy-still{border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.energy-still img{width:100%;height:100%;object-fit:cover;display:block}
+.energy-still:first-of-type{grid-area:s1}
+.energy-still:last-of-type{grid-area:s2}
+@media (max-width:860px){
+  .energy-wrap{grid-template-columns:1fr 1fr;grid-template-areas:"v v" "s1 s2"}
+}
+
+/* nosso espaço strip */
+.space-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;
+}
+.space-grid figure{margin:0;position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--surface-2)}
+.space-grid img{width:100%;height:100%;object-fit:cover}
+.space-grid figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:.6rem .7rem;
+  font-size:.75rem;color:var(--fg);
+  background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);
+}
+@media (max-width:620px){
+  .space-grid{grid-template-columns:1fr 1fr}
+  .space-grid figure:first-child{grid-column:1/-1}
+}
+
+/* comunidade */
+.community-feature{
+  border-radius:6px;overflow:hidden;background:var(--surface-2);
+  aspect-ratio:16/8;position:relative;margin-bottom:1rem;
+  border:1px solid var(--line);
+}
+.community-feature img{width:100%;height:100%;object-fit:cover}
+.ph{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.6rem;text-align:center;padding:1.2rem;
+  color:var(--muted);
+}
+.ph svg{width:56px;height:56px}
+.ph .ph-tag{
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-2);font-weight:700;
+}
+.ph p{margin:0;font-size:.85rem;max-width:30ch}
+.scene-turma{background:
+  radial-gradient(circle at 20% 15%, rgba(255,171,64,.3), transparent 45%),
+  radial-gradient(circle at 85% 80%, rgba(255,107,16,.28), transparent 50%),
+  linear-gradient(160deg, #241607, #15110c 70%);}
+.scene-praia{background:
+  radial-gradient(circle at 50% 18%, rgba(255,171,64,.32), transparent 40%),
+  linear-gradient(180deg, #241607 0%, #16100a 70%);}
+.scene-treinao{background:
+  radial-gradient(circle at 25% 75%, rgba(255,107,16,.3), transparent 45%),
+  radial-gradient(circle at 75% 25%, rgba(255,171,64,.28), transparent 45%),
+  linear-gradient(160deg, #1d1410, #120d0a 70%);}
+.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.community-grid .community-feature{aspect-ratio:4/5;margin-bottom:0}
+@media (max-width:620px){.community-grid{grid-template-columns:1fr}}
+.caption-row{display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+.caption-row span:first-child{font-weight:700}
+.caption-row span:last-child{color:var(--muted);font-size:.85rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
+  padding:1.6rem 1.4rem;position:relative;
+}
+.step .num{
+  font-family:'Anton',Inter,sans-serif;font-size:2.4rem;color:var(--accent);
+  line-height:1;margin-bottom:.4rem;
+}
+.step h3{font-size:1.1rem;margin:.2rem 0 .5rem;text-transform:none}
+.step p{color:var(--muted);margin:0;font-size:.92rem}
+.note-box{
+  margin-top:1.6rem;padding:1.1rem 1.3rem;border-left:3px solid var(--accent);
+  background:rgba(255,107,16,.07);border-radius:0 6px 6px 0;color:var(--muted);font-size:.92rem;
+}
+.note-box strong{color:var(--fg)}
+
+/* benefícios */
+.benefit-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:6px;
+  padding:1.8rem;display:flex;flex-direction:column;gap:1rem;
+}
+.benefit-logos{display:flex;flex-wrap:wrap;gap:.6rem}
+.benefit-chip{
+  border:1px solid var(--line);padding:.5rem 1rem;border-radius:var(--radius-pill);
+  font-size:.85rem;font-weight:700;color:var(--fg);background:var(--surface);
+}
+.benefit-card p{color:var(--muted);margin:0;max-width:60ch}
+
+/* horários */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media (max-width:760px){.info-grid{grid-template-columns:1fr}}
+.info-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1.7rem;
+  display:flex;flex-direction:column;gap:.9rem;
+}
+.info-card h3{font-size:1.05rem;text-transform:none;margin:0;display:flex;align-items:center;gap:.5rem}
+.info-card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.info-card p{color:var(--muted);margin:0;font-size:.92rem}
+.addr-pending{
+  font-size:.85rem;color:var(--muted);border:1px dashed var(--line);
+  padding:.7rem .9rem;border-radius:4px;
+}
+
+/* cta final */
+.final-cta{
+  text-align:center;background:
+    radial-gradient(ellipse 90% 140% at 50% 0%, rgba(255,107,16,.18), transparent 65%),
+    var(--surface);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.final-cta .wrap{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.final-cta h2{font-size:clamp(1.8rem,6vw,2.6rem);max-width:18ch}
+.final-cta p{color:var(--muted);max-width:50ch;margin:0}
+
+/* footer */
+footer{padding-block:2.4rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+footer .f-left{display:flex;flex-direction:column;gap:.3rem}
+footer .f-left span{color:var(--muted);font-size:.85rem}
+footer .f-right{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+footer a.ig{color:var(--accent-2);text-decoration:none;font-weight:700}
+
+/* mobile sticky cta */
+.sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:.7rem max(16px, env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));
+  background:linear-gradient(0deg, rgba(11,11,13,.97) 70%, rgba(11,11,13,.0));
+  display:flex;
+}
+.sticky-cta .btn{width:100%}
+@media (min-width:860px){ .sticky-cta{display:none} }
+body{padding-bottom:0}
+@media (max-width:859px){ body{padding-bottom:72px} }
+</style>
+
+<header class="site">
+  <div class="wrap">
+    <div class="logo"><span class="ct">CT</span><span class="brave">Brave</span></div>
+    <div class="nav-cta">
+      <a href="#comunidade" class="btn btn-ghost btn-sm" data-scroll>Conhecer o box</a>
+      <a href="#" class="btn btn-primary btn-sm" data-cta="agendar">Agendar aula</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Valentia · Coragem · Bravura</span>
+      <h1>Todo treino começa com <span class="accent">um primeiro passo.</span></h1>
+      <p class="lead">Quer experimentar CrossFit? Venha conhecer o CT BRAVE, treinar com a nossa turma e descobrir como é a sua primeira aula. Sem experiência nenhuma, sem cobrança por não saber o movimento.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+        <a href="#comunidade" class="btn btn-ghost" data-scroll>Conhecer o box</a>
+      </div>
+      <small id="channel-note" hidden style="color:var(--muted);font-size:.8rem">Por enquanto o agendamento abre o Instagram do CT BRAVE. Assim que o WhatsApp entrar no ar, o botão passa a abrir a conversa direto.</small>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">+2,3 mil</span><span class="stat-label">seguidores na comunidade</span></div>
+        <div class="stat"><span class="stat-num">TotalPass</span><span class="stat-label">Gympass · Wellhub</span></div>
+        <div class="stat"><span class="stat-num">CrossFit</span><span class="stat-label">pra todos os níveis</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="media-frame">
+        <video autoplay muted loop playsinline poster="assets/mascot-deadlift.webp" width="640" height="1120" aria-label="Mascote do CT BRAVE fazendo levantamento terra no box">
+          <source src="assets/video-deadlift.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="energia">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ritmo de treino</span>
+      <h2>Aqui o treino não para.</h2>
+      <p>Box jump, levantamento terra, kettlebell. É o nosso jeito Brave de treinar, do aquecimento ao último WOD.</p>
+    </div>
+    <div class="energy-wrap">
+      <div class="energy-still">
+        <img src="assets/mascot-kettlebell.webp" alt="Mascote do CT BRAVE fazendo kettlebell swing no box" loading="lazy">
+      </div>
+      <div class="energy-video">
+        <video autoplay muted loop playsinline poster="assets/mascot-boxjump.webp" aria-label="Mascote do CT BRAVE fazendo salto na caixa no box">
+          <source src="assets/video-box-jump.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="energy-still">
+        <img src="assets/mascot-pullup.webp" alt="Mascote do CT BRAVE fazendo barra fixa no rack" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="espaco">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O box por dentro</span>
+      <h2>Estrutura pensada pra treinar sério.</h2>
+      <p>Rack completo, cordas, anilhas de ferro fundido e espaço de sobra pra cada movimento. É aqui que a turma treina todos os dias.</p>
+    </div>
+    <div class="space-grid">
+      <figure>
+        <img src="assets/box-rack-1.jpg" alt="Estrutura de rack laranja do CT BRAVE com cordas de escalada e barras de puxada">
+        <figcaption>Área de rack e cordas</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/box-weights.jpg" alt="Anilhas de ferro fundido empilhadas no box do CT BRAVE">
+        <figcaption>Anilhas e halteres</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/box-rack-2.jpg" alt="Detalhe do rack laranja do CT BRAVE com argolas e pneus de treino">
+        <figcaption>Rack, argolas e pneus</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="comunidade">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">A comunidade Brave</span>
+      <h2>Aqui, a gente treina junto.</h2>
+      <p>CrossFit no CT BRAVE não é treino sozinho. É turma gritando WOD junto, evento temático no box e treino coletivo na praia. Os registros abaixo são de treinos e eventos anteriores da nossa galera.</p>
+    </div>
+
+    <div class="community-feature">
+      <div class="ph scene-turma">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="22" r="7" fill="#ffab40"/><path d="M4 48c0-8 5-13 12-13s12 5 12 13" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="18" r="8" fill="#ff6b10"/><path d="M18 50c0-10 6-16 14-16s14 6 14 16" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="49" cy="22" r="7" fill="#ffab40"/><path d="M37 48c0-8 5-13 12-13s12 5 12 13" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <span class="ph-tag">Imagem ilustrativa</span>
+        <p>Foto ampla da turma dentro do box. Envie uma imagem autorizada pelo CT BRAVE pra substituir este espaço.</p>
+      </div>
+    </div>
+    <div class="caption-row">
+      <span>A turma do CT BRAVE</span>
+      <span>Treino em grupo no box</span>
+    </div>
+
+    <div class="community-grid" style="margin-top:2rem">
+      <div>
+        <div class="community-feature">
+          <div class="ph scene-praia">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="20" r="10" fill="#ffab40"/><path d="M4 40c6-4 10-4 16 0s10 4 16 0 10-4 16 0" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 50c6-4 10-4 16 0s10 4 16 0 10-4 16 0" stroke="#ffab40" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+            <span class="ph-tag">Imagem ilustrativa</span>
+            <p>Registro do treino na praia. Substitua por uma foto autorizada do evento.</p>
+          </div>
+        </div>
+        <div class="caption-row">
+          <span>Treino na praia</span>
+          <span>Fora do box, mesma energia</span>
+        </div>
+      </div>
+      <div>
+        <div class="community-feature">
+          <div class="ph scene-treinao">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" fill="#ffab40"/><circle cx="46" cy="16" r="4" fill="#ff6b10"/><circle cx="50" cy="40" r="3" fill="#ffab40"/><circle cx="12" cy="42" r="3" fill="#ff6b10"/><circle cx="40" cy="30" r="9" fill="none" stroke="#ffab40" stroke-width="3"/><path d="M28 48c0-6 4-10 10-10s10 4 10 10" stroke="#ff6b10" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+            <span class="ph-tag">Imagem ilustrativa</span>
+            <p>Registro do Treinão Meia Maluca. Substitua por uma foto autorizada do evento.</p>
+          </div>
+        </div>
+        <div class="caption-row">
+          <span>Treinão Meia Maluca</span>
+          <span>Evento especial da turma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="primeira-aula">
+  <div class="wrap">
+    <div class="section-head-flex">
+      <div class="section-head">
+        <span class="eyebrow">Primeira vez no box</span>
+        <h2>Nunca fez CrossFit? Comece por aqui.</h2>
+        <p>Não precisa saber o nome de nenhum movimento. A equipe te recebe, explica o básico e adapta o treino pro seu nível.</p>
+      </div>
+      <img class="mascot-accent" src="assets/mascot-smile.webp" alt="Mascote do CT BRAVE sorrindo, apoiado no rack do box" loading="lazy">
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Chame a equipe</h3>
+        <p>Manda mensagem no WhatsApp do CT BRAVE e conta que quer marcar sua primeira aula.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Veja os horários</h3>
+        <p>A equipe te mostra as turmas disponíveis na sua rotina e reserva um lugar pra você.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Confirme sua aula</h3>
+        <p>Você confirma o dia e horário e já aparece no box pra treinar com a turma.</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>A confirmar com a equipe:</strong> recepção de iniciantes, acompanhamento nas primeiras semanas e o que levar pra aula (roupa, tênis, garrafa de água). Assim que o CT BRAVE confirmar esses detalhes, eles entram aqui.
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="beneficios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Benefícios corporativos</span>
+      <h2>Quer treinar com seu benefício?</h2>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-logos">
+        <span class="benefit-chip">TotalPass</span>
+        <span class="benefit-chip">Gympass</span>
+        <span class="benefit-chip">Wellhub</span>
+      </div>
+      <p>O CT BRAVE aceita TotalPass, Gympass e Wellhub. As condições de acesso e os planos vigentes variam por plataforma, então confirme direto com a equipe antes de ir treinar pela primeira vez com o seu benefício.</p>
+      <div>
+        <a href="#" class="btn btn-primary" data-cta="beneficio">Consultar meu benefício</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="horarios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Horários e localização</span>
+      <h2>Bora combinar o seu horário.</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><span class="dot"></span>Grade de horários</h3>
+        <p>A grade completa de aulas do CT BRAVE é atualizada direto com a equipe. Assim que o box liberar a grade fechada, ela aparece aqui, igual ao destaque "Horário" do Instagram.</p>
+        <div>
+          <a href="#" class="btn btn-ghost btn-sm" data-cta="horarios">Consultar horários</a>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><span class="dot"></span>Endereço</h3>
+        <div class="addr-pending">Endereço a confirmar com o CT BRAVE. Assim que chegar, o botão de rota abaixo passa a abrir o mapa direto.</div>
+        <div>
+          <a href="#" class="btn btn-ghost btn-sm" data-cta="rota">Traçar rota</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <span class="eyebrow">Valentia · Coragem · Bravura</span>
+    <h2>Bora treinar no CT BRAVE?</h2>
+    <p>Sua primeira aula é o primeiro passo. A turma e a equipe já estão esperando.</p>
+    <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-left">
+      <div class="logo" style="font-size:1.05rem"><span class="ct">CT</span><span class="brave">Brave</span></div>
+      <span>Valentia · Coragem · Bravura</span>
+    </div>
+    <div class="f-right">
+      <a class="ig" href="https://instagram.com/ctbrave26" target="_blank" rel="noopener">@ctbrave26</a>
+      <a href="#" data-cta="agendar">Falar no WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#" class="btn btn-primary" data-cta="agendar">Agendar minha aula experimental</a>
+</div>
+
+<script>
+(function(){
+  // ---------- CONFIGURAÇÃO EDITÁVEL ----------
+  // Preencha o número com DDI+DDD, só dígitos, ex: "5584999999999".
+  // Enquanto ficar vazio, todo botão de agendamento aponta pro Instagram.
+  var CONFIG = {
+    whatsappNumber: "",
+    instagramUrl: "https://instagram.com/ctbrave26",
+    mapsUrl: "", // ex: "https://maps.google.com/?q=..."
+  };
+
+  var MSG = {
+    agendar: "Olá! Vim pela página do CT BRAVE e quero agendar minha primeira aula. Quais horários estão disponíveis?",
+    beneficio: "Olá! Vi a página do CT BRAVE e quero saber se posso treinar com meu benefício. Podem me orientar?",
+    horarios: "Olá! Vi a página do CT BRAVE e queria saber os horários das aulas. Podem me enviar a grade?",
+  };
+
+  function waLink(msg){
+    if(CONFIG.whatsappNumber){
+      return "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
+    }
+    return CONFIG.instagramUrl;
+  }
+
+  // Enquanto o WhatsApp não chega, a ação de cada botão continua clara
+  // (agendar, consultar horário, consultar benefício). Só o rótulo que
+  // nomeia o canal em si (o link do rodapé) troca pra "Instagram".
+  document.querySelectorAll("[data-cta]").forEach(function(el){
+    var kind = el.getAttribute("data-cta");
+    var msg = MSG[kind] || MSG.agendar;
+    el.href = waLink(msg);
+    el.target = "_blank";
+    el.rel = "noopener";
+    if(!CONFIG.whatsappNumber && kind === "agendar" && el.closest("footer")){
+      el.textContent = "Falar com o CT BRAVE no Instagram";
+    }
+  });
+
+  if(!CONFIG.whatsappNumber){
+    var note = document.getElementById("channel-note");
+    if(note) note.hidden = false;
+  }
+
+  var rotaBtns = document.querySelectorAll('[data-cta="rota"]');
+  rotaBtns.forEach(function(el){
+    if(CONFIG.mapsUrl){
+      el.href = CONFIG.mapsUrl;
+      el.target = "_blank";
+      el.rel = "noopener";
+    } else {
+      el.href = CONFIG.instagramUrl;
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.textContent = "Pedir endereço no Instagram";
+    }
+  });
+
+  document.querySelectorAll("[data-scroll]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      var target = document.querySelector(el.getAttribute("href"));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  });
+})();
+</script>

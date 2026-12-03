@@ -5,5 +5,38 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T12:57:42.220Z",
+        "reason": "DESIGN.md Do-rule: 'nota lateral em laranja' e o padrao ja usado pra marcar fato de negocio nao confirmado (.note-box, usado em #primeira-aula pra recepcao de iniciante/o-que-levar). Padrao sancionado pelo proprio design system, nao um acento generico."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T12:57:45.121Z",
+        "reason": "Falso positivo: section{padding-block:3.6rem} (~57.6px) ja da inset generoso em todas as secoes (hero, alt, final-cta); confirmado visualmente em screenshots 390px/1280px sem texto colado na borda."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T12:57:47.866Z",
+        "reason": "DESIGN.md define Inter como fonte de corpo/label do projeto (Fonts: Anton display, Inter body/label) - decisao de marca documentada, nao drift."
+      }
+    ]
   }
 }
